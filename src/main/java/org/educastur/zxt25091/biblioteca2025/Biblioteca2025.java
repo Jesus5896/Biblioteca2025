@@ -23,15 +23,18 @@ public class Biblioteca2025 {
     private static Scanner sc = new Scanner(System.in);
     
     public static void main(String[] args) {
-         /*cargaDatosExam();
-         uno();
+         CargaDatosExam();
+         /*uno();
          dos();
          tres();
          cuatro();
          cinco();*/
+        /*listadosConStreams();*/
         cargaDatos(); //llama al método que carga todos los datos de la biblioteca*/
-        menuOpciones(); // Llama al menú de opciones y al submenú de opciones*/
+        /*menuOpciones(); // Llama al menú de opciones y al submenú de opciones*/
         //MODIFICACION REALIZADA PARA HACER PUSH
+        /*ordenacionesConStreams();*/
+        System.out.println(numPrestamosLibro("1-33")); //se pone el numero de prestamos que deseas calcular
     }
     
     /*private static void uno(){
@@ -75,7 +78,7 @@ public class Biblioteca2025 {
     /**
      *  Sirve para ver un listado del Arraylist de la biblioteca
      */
-    public static void listarContactos(Iterable<Prestamo> prestamos){
+    /*public static void listarContactos(Iterable<Prestamo> prestamos){
     System.out.println("\n===== LISTADO COMPLETO =====\n");
 
     System.out.println("=== LIBROS ===");
@@ -92,13 +95,77 @@ public class Biblioteca2025 {
     for (Prestamo p : prestamos){
         System.out.println(p);
     }
-}
+}*/
 
     /**
      * Sirve para cargar los datos de la biblioteca
      */
     
-    /*public static void CargaDatosExam(){
+    public static void listadosConStreams(){
+        //Listados generales de libros y usuarios con STREAMS
+        System.out.println("Libros listados desde un STREAM:");
+        libros.stream().forEach(l->System.out.println(l));
+        System.out.println("\nUsuarios listados desde un STREAM:");
+        usuarios.stream().forEach(u->System.out.println(u));
+        
+        //Listados selectivos (filter) con STREAMS
+        System.out.println("\nLibros de la seccion aventuras:");
+        libros.stream().filter(l-> l.getGenero().equalsIgnoreCase("aventuras"))
+                       .forEach(l->System.out.println(l));
+        
+        System.out.println("\nLibros de la seccion novela negra o del autor JRR tolkien:");
+        libros.stream().filter(l-> l.getGenero().equalsIgnoreCase("novela negra")
+                       || l.getAutor().equalsIgnoreCase("jrr tolkien"))
+                       .forEach(l->System.out.println(l));
+        
+        System.out.println("\nPrestamos fuera de plazo:");
+        prestamos.stream().filter(p-> p.getFechaDev().isBefore(LocalDate.now()))
+                       .forEach(p->System.out.println(p));
+        
+        System.out.println("\nPrestamos activos y no activos del usuario(teclear NOMBRE):");
+        String nombre=sc.next();
+        prestamos.stream().filter(p->p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre))
+                .forEach(p->System.out.println(p));
+        prestamosHist.stream().filter(p->p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre))
+                .forEach(p->System.out.println(p));
+        
+        System.out.println("\nPrestamos Fuera de plazo de un usuario(teclear NOMBRE):");
+        String nombre2=sc.next();
+        prestamos.stream().filter(p->p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre2)
+                        && p.getFechaDev().isBefore(LocalDate.now()))
+                        .forEach(p->System.out.println(p));
+        
+        System.out.println("\nPrestamos activos de libros del genero aventuras:");
+        prestamos.stream().filter(p->p.getLibroPrest().getGenero().equalsIgnoreCase("aventuras"))
+                .forEach(p->System.out.println(p));
+    }  
+    
+    public static void ordenacionesConStreams() {
+        //Ordenaciones con STREAMS
+        System.out.println("Listado de libros ordenados alfabeticamente por título:");
+        libros.stream().sorted().forEach(l->System.out.println(l));
+       
+        System.out.println("\nListado de prestamos ordenados por fecha prestamos:");
+        prestamos.stream().sorted().forEach(p->System.out.println(p));
+    }
+    
+    //sirve para calcular el numero de prestamos isbn
+    public static  int numPrestamosLibro(String isbn) {
+        int cont=0;
+         for (Prestamo p : prestamos){
+             if (p.getLibroPrest().getIsbn().equalsIgnoreCase(isbn)){
+                 cont++;
+             }
+         }  
+         for (Prestamo p : prestamosHist){
+             if (p.getLibroPrest().getIsbn().equalsIgnoreCase(isbn)){
+                 cont++;
+    }
+         }
+        return cont;
+    }
+ 
+    public static void CargaDatosExam(){
         libros.add(new Libro("1-11", "El Hobbit", "JRR Tolkien", "Aventuras", 3));
         libros.add(new Libro("1-22", "El Silmarillon", "JRR Tolkien", "Aventuras", 3));
         libros.add(new Libro("1-33", "El Medico", "N. Gordon", "Aventuras", 4));
@@ -138,7 +205,7 @@ public class Biblioteca2025 {
         prestamosHist.add(new Prestamo(libros.get(1), usuarios.get(1), hoy.minusDays(20), hoy.minusDays(5)));
         prestamosHist.add(new Prestamo(libros.get(7), usuarios.get(2), hoy.minusDays(10), hoy));
         prestamosHist.add(new Prestamo(libros.get(6), usuarios.get(3), hoy.minusDays(10), hoy));
-    }*/
+    }
     
     public static void cargaDatos(){
         libros.add(new Libro("1-11","El Hobbit","JRR Tolkien","Aventuras",3)); 
@@ -795,6 +862,10 @@ public class Biblioteca2025 {
     private static void nuevoPrestamo() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
+    /*private static void cargaDatosExam() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }*/
 
  public int stockLibro(String isbn) throws LibroNoExiste, LibroNoDisponible {
         int pos=buscaIsbn(isbn);
